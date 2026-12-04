@@ -99,11 +99,13 @@ function show(keep) {
 
 // ---------- panely ----------
 const CZ = { hrudnik: 'hrudník', zada: 'široký sval zádový', trapezy: 'trapézy', bricho: 'břicho', sikme: 'šikmé břišní svaly', bedra: 'bedra', hyzde: 'hýždě', stehna: 'přední stehna', hamstringy: 'zadní stehna', lytka: 'lýtka', ramena: 'ramena', biceps: 'biceps', triceps: 'triceps', predlokti: 'předloktí', vnitrni: 'vnitřní stehna' };
+// Vložený přehrávač nezná předplatné Premium, aplikace YouTube ano.
+const yt = v => /iPhone|iPad/.test(navigator.userAgent) ? `href="youtube://www.youtube.com/watch?v=${v}"` : `href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener"`;
 function exSheet(e, n) {
   const h = past(e.id)[0], two = !e.hold && !e.loop;
   open(`<div class="st" id="demo"><button class="ic x" data-do="close" aria-label="Zavřít">${ic('x')}</button><canvas data-fig="${e.id}" data-drag data-path></canvas><span class="cue"></span></div><div class="in">
   ${seg('cam', -1, [[0, 'Zboku'], [90, 'Zepředu'], [50, 'Šikmo']], 'Pohled')}
-  ${e.video ? `<button class="btn q" data-do="video" data-id="${e.id}">${ic('play')}Video s trenérem</button>` : ''}
+  ${e.video ? `<a class="btn q" ${yt(e.video[0])}>${ic('play')}Video v aplikaci YouTube</a><button class="lnk" data-do="video" data-id="${e.id}">Přehrát tady, může mít reklamy</button>` : ''}
   ${n === undefined ? '' : `<button class="btn q" data-do="psw" data-v="${n}">${ic('swap')}Vyměnit za jiný cvik</button>`}
   <div><h2>${esc(e.name)}</h2><p class="m">Hlavně ${e.main.map(m => CZ[m]).join(', ')}.${e.also.length ? ` Pomáhá ${e.also.map(m => CZ[m]).join(', ')}.` : ''} Potřebuješ: ${esc(e.gear.join(', ').toLowerCase())}.</p></div>
   ${e.kg ? `<div class="sec"><h3>Moje pracovní váha</h3>${step('kg.' + e.id, unit(e))}${h ? `<p class="m">Minule ${h.sets.map(s => `${dec(s[0])} × ${s[1]}`).join(', ')}</p>` : '<p class="m">Odhad na první trénink. Uprav ho podle sebe.</p>'}</div>` : ''}

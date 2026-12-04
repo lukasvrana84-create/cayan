@@ -200,3 +200,5 @@ small{font-weight:500;font-size:13px}
 @media(max-height:700px){.wo .sets .h,.wo .sets .r:not(.cur){display:none}.panel>.btn{min-height:54px}.feel .m{display:none}}
 .day{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .day select{width:58%;min-height:48px;background:var(--up);border:1px solid var(--line);border-radius:14px;padding:0 12px;color:var(--ink);font:inherit;font-size:16px}
+a.btn{text-decoration:none}
+a.btn+.lnk{text-align:center}

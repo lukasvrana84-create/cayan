@@ -24,6 +24,7 @@ Ulož změny do Gitu a nahraj větev main (`git push`). Za půl minuty je nová 
 - Výchozí váhy odpovídají pravidelně cvičícímu, uživatel je přepisuje.
 - Pauzy mezi sériemi a cviky jsou nastavitelné, ušetřený čas doplní série a cviky z `EXTRA`.
 - Výměna cviku v sestavě se ukládá do `sub`, aby čas dál vycházel. Vlastní rozpis týdne je v `opt.week`.
+- Videa se otevírají v aplikaci YouTube (uživatel má Premium, vložený přehrávač by ukazoval reklamy).
 - Veřejný kód na GitHubu je schválený.
 
 ## Ověřeno 4. 12. 2026
