@@ -59,6 +59,7 @@ export function save() {
     fail?.(e.name === 'QuotaExceededError' ? 'Úložiště telefonu je plné. Uvolni místo, nebo si v nastavení ulož zálohu.' : 'Data nejde uložit. Nejsi v anonymním okně?'); return false;
   }
 }
+export const spare = () => { try { localStorage.setItem(SPARE, JSON.stringify({ ...D, wo: null })); } catch { /* záloha navíc */ } };
 export function restore(text) {
   let raw; try { raw = JSON.parse(text); } catch { throw Error('Soubor není záloha aplikace Cayan.'); }
   if (!obj(raw).v || !Array.isArray(raw.hist)) throw Error('Soubor není záloha aplikace Cayan.');

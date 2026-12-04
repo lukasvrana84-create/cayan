@@ -1,14 +1,17 @@
 # Stav projektu
 
-Fáze: **aplikace je hotová a otestovaná v prohlížeči, čeká na nasazení na stálou adresu** (4. 12. 2026)
+Fáze: **nasazeno na stálé adrese** https://lukasvrana84-create.github.io/cayan/ (4. 12. 2026)
 
 ## Struktura
 - `app/` je celá aplikace (HTML, CSS, moduly JavaScriptu), nic se nesestavuje.
   - `body3d.js` 3D figurína, `exercises.js` cviky, pózy a videa, `plan.js` sestavy, časy, návrhy vah a pás
   - `store.js` data a převody formátů, `audio.js` signály a rádio, `pwa.js` + `sw.js` aktualizace a offline
   - `ui.js` společné prvky, `workout.js` průběh tréninku, `app.js` obrazovky
-- `.github/workflows/nasadit.yml` zveřejní `app/` na GitHub Pages po každém nahrání do větve main a doplní číslo verze. **Zatím nespuštěno.**
+- `.github/workflows/nasadit.yml` zveřejní `app/` na GitHub Pages po každém nahrání do větve main a doplní číslo verze.
 - Místní spuštění: server `cayan` v `.claude/launch.json`. `tools/dev-build.txt` s libovolným textem zapne místní zkoušku aktualizací (potom soubor smaž a odregistruj service worker).
+
+## Zveřejnění změny
+Ulož změny do Gitu a nahraj větev main (`git push`). Za půl minuty je nová verze na adrese. Git je v `C:\Program Files\Git\cmd`, přihlášení si pamatuje Windows.
 
 ## Pravidla při změnách
 - Nový soubor aplikace přidej i do seznamu `FILES` v `sw.js`.
@@ -34,4 +37,4 @@ Fáze: **aplikace je hotová a otestovaná v prohlížeči, čeká na nasazení 
 - iPhone nedovolí webu měnit hlasitost rádia, signály proto hrají přes něj bez zeslabení.
 - Při zamčeném telefonu nebo v jiné aplikaci signály nemusí zaznít. Čas se po návratu dopočítá.
 - Data jsou jen v telefonu, přenos zajišťuje záloha.
-- V počítači chybí Git a Node.js.
+- V počítači chybí Node.js.

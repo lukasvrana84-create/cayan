@@ -1,6 +1,6 @@
 // Průběh tréninku. Stav je v D.wo a ukládá se při každé změně, časy se počítají z hodin telefonu.
 import { byId } from './exercises.js';
-import { D, save, past } from './store.js';
+import { D, save, past, spare } from './store.js';
 import { build, beltSteps, warmSteps, coolSteps, setSec, work, trim, kg, advice, T } from './plan.js';
 import { beep, wake, blocked } from './audio.js';
 import { $, ic, mmss, min, dec, amount, unit, step, open, close, head, toast, radio, seg, plural, walk } from './ui.js';
@@ -53,7 +53,7 @@ function done() { const w = W(); if (w.p.belt) seq('belt'); else seq('cool'); }
 export function finish() {
   const w = W(), items = w.p.items.map((i, n) => ({ id: i.id, reps: i.reps, sets: (w.log[n] || []).filter(Boolean) })).filter(i => i.sets.length);
   if (items.length || w.belt) D.hist.push({ t: w.t, name: w.p.name, min: w.p.min, sec: Math.round((Date.now() - w.t) / 1000), belt: w.belt, items });
-  beep('done'); w.end = Math.round((Date.now() - w.t) / 1000); w.saved = !!(items.length || w.belt); go('end'); awake();
+  beep('done'); w.end = Math.round((Date.now() - w.t) / 1000); w.saved = !!(items.length || w.belt); go('end'); awake(); spare();
 }
 
 // ---------- obrazovky ----------
