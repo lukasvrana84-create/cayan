@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="cs"><meta charset="utf-8"><title>Kontrola póz</title>
+<style>body{margin:0;background:#12353b;color:#fff;font:12px sans-serif;display:grid;grid-template-columns:repeat(4,1fr)}div{position:relative}img{width:100%;display:block}b{position:absolute;left:6px;top:4px}</style>
+<script type="module">
+import { EX } from './js/exercises.js';
+import { still } from './js/body3d.js';
+const only = new URLSearchParams(location.search).get('id');
+const t = performance.now();
+for (const e of EX) if (!only || only.split(',').includes(e.id)) for (const u of [0, 1]) {
+  const d = document.createElement('div'); d.innerHTML = `<b>${e.id}</b><img src="${still(e, u, 420, 420)}">`; document.body.append(d);
+}
+console.log('ms', Math.round(performance.now() - t));
+</script></html>

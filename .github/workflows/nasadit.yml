@@ -1,0 +1,33 @@
+name: Nasadit aplikaci
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  nasadit:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zkontrolovat soubory a doplnit číslo verze
+        run: |
+          for f in $(grep -oE "'(css|js|icons)/[^']+'|'manifest[^']+'" app/sw.js | tr -d "'"); do test -f "app/$f" || { echo "Chybí $f"; exit 1; }; done
+          for f in app/js/*.js; do cp "$f" /tmp/kontrola.mjs; node --check /tmp/kontrola.mjs; done
+          V="$(TZ=Europe/Prague date +%Y.%m.%d)-${GITHUB_SHA::7}"
+          sed -i "s/__BUILD__/$V/g" app/sw.js app/js/version.js
+          rm -f app/dev-cviky.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app
+      - id: pages
+        uses: actions/deploy-pages@v4

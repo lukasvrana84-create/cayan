@@ -1,0 +1,6 @@
+# osobní údaje a místní nastavení nepatří do veřejného úložiště
+CLAUDE.md
+.claude/
+tools/dev-build.txt
+*.json.bak
+cayan-zaloha-*.json
