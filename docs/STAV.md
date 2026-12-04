@@ -30,6 +30,8 @@ Ulož změny do Gitu a nahraj větev main (`git push`). Za půl minuty je nová 
 - Automaticky v prohlížeči: celý trénink se zrychleným časem, obnovení po zavření, záloha, převod dat v1, úprava plánu, vlastní cvik, skluz.
 - V prohlížeči na počítači: Kiss hraje i během signálu, offline start na `/` i `/index.html`, odložení aktualizace během tréninku a přechod na druhou verzi bez ztráty historie.
 - Videa: přehrávač u všech 23 hlásí připraveno, samotný obraz viděn nebyl.
+- Na stálé adrese (prohlížeč na počítači): druhá verze se během tréninku jen stáhla, po jeho ukončení se sama načetla, historie i nastavení zůstaly. Po přesměrování z adresy bez lomítka se aplikace otevře.
+- První pokus o druhou verzi selhal na straně GitHubu, proto má nasazení automatický druhý pokus.
 - **Fyzický iPhone: neověřeno.**
 
 ## Známá omezení
