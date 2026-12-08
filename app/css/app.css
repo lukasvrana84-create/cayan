@@ -127,6 +127,7 @@ li::marker{color:var(--cold);font-weight:700}
 .full{position:absolute;inset:0;z-index:5;background:var(--hot);color:var(--on);display:grid;place-content:center;justify-items:center;gap:12px;text-align:center}
 .full .big{font-size:min(70vw,320px)}
 .full p{font-size:22px;font-weight:700}
+.full .q{background:#06262bdd;color:#fff;min-width:min(80%,320px)}
 .hotbar{background:var(--hot);color:var(--on);margin:10px 10px 0;border-radius:28px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .hotbar .big{font-size:72px}
 .hotbar p{font-weight:650;line-height:1.3}

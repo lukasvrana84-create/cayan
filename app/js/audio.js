@@ -64,6 +64,19 @@ au.addEventListener('waiting', () => { if (R.on) { up('load'); clearTimeout(guar
 // Přerušení zvenku (hovor, jiná aplikace): ukázat pravdivý stav, ne „hraje“.
 au.addEventListener('pause', () => { if (R.on && R.st === 'play') { R.on = null; session('ambient'); up(''); } });
 
+// Video v aplikaci YouTube iPhonu převezme zvuk a rádio se zastaví. Stanici si před odchodem zapamatujeme a po návratu ji pustíme znovu.
+const BACK = 'cayan-radio-zpet';
+export function leaving() { if (R.on) try { localStorage.setItem(BACK, JSON.stringify({ url: R.on.url, at: Date.now() })); } catch { /* bez paměti */ } }
+function back() {
+  let r = null; try { r = JSON.parse(localStorage.getItem(BACK) || 'null'); } catch { /* poškozený záznam */ }
+  if (!r) return; if (Date.now() - r.at < 1500) return; // ještě se odchází
+  try { localStorage.removeItem(BACK); } catch { /* bez paměti */ }
+  if (Date.now() - r.at > 3 * 3600e3 || R.on) return;
+  const s = [...STATIONS, ...D.radio.own].find(x => x.url === r.url); if (s) play(s);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(back, 400); });
+window.addEventListener('pageshow', () => setTimeout(back, 600)); setTimeout(back, 800);
+
 let dk;
 function duck() { // funguje na počítači a Androidu, iPhone změnu hlasitosti ignoruje
   if (R.st !== 'play') return; au.volume = 0.35; clearTimeout(dk); dk = setTimeout(() => { au.volume = 1; }, 900);

@@ -3,7 +3,7 @@ import { EX, byId } from './exercises.js';
 import { still } from './body3d.js';
 import { D, save, past, dump, restore, onFail } from './store.js';
 import { build, DAYS, SPLITS, GOALS, BELT, beltSteps, kg, advice, trim, work, restFor, useCustom } from './plan.js';
-import { R, STATIONS, play, onRadio, beep, wake } from './audio.js';
+import { R, STATIONS, play, onRadio, beep, wake, leaving } from './audio.js';
 import * as P from './pwa.js';
 import * as wo from './workout.js';
 import { $, esc, ic, min, mmss, dec, plural, amount, unit, seg, step, setNum, bump, draft, walk, figs, open, close, isOpen, head, toast, stations, radio, radioUI } from './ui.js';
@@ -132,7 +132,8 @@ function radioSheet() {
 }
 function settings() {
   const o = D.opt;
-  open(`<div class="in">${head('Nastavení')}${pauses()}<p class="note">Během tréninku displej nezhasne a telefon se nezamkne. Měj vypnutý režim nízké spotřeby.</p><div class="sec"><h3>Zvukové signály</h3><button class="chk" data-do="snd" aria-pressed="${o.snd}"><i></i>Pípat při startu, konci a pauze</button><label class="f">Hlasitost signálů<input type="range" id="vol" min="0" max="1" step="0.05" value="${o.vol}"></label>
+  open(`<div class="in">${head('Nastavení')}${pauses()}<p class="note">Během tréninku displej nezhasne a telefon se nezamkne. Měj vypnutý režim nízké spotřeby.</p><div class="sec"><h3>Průběh tréninku</h3><button class="chk" data-do="auto" aria-pressed="${o.auto}"><i></i>Série a cviky začínají samy po pauze</button><p class="note">Během pauzy si můžeš zapnout „Počkat na mě“, série pak začne až po klepnutí. Po rozcvičce začíná první série odpočtem, který jde zastavit.</p></div>
+  <div class="sec"><h3>Zvukové signály</h3><button class="chk" data-do="snd" aria-pressed="${o.snd}"><i></i>Pípat při startu, konci a pauze</button><label class="f">Hlasitost signálů<input type="range" id="vol" min="0" max="1" step="0.05" value="${o.vol}"></label>
   <div class="grid"><button class="btn q" data-do="test" data-v="go">Začátek cvičení</button><button class="btn q" data-do="test" data-v="end">Konec série</button><button class="btn q" data-do="test" data-v="rest">Začátek pauzy</button><button class="btn q" data-do="test" data-v="change">Změna kroku</button></div>
   <p class="note">Signály hrají přes rádio a nevypínají ho. Když žádné rádio v aplikaci nehraje, ztiší je tichý režim iPhonu. Během tréninku nech aplikaci otevřenou, při zamčeném telefonu signály nemusí zaznít.</p></div>
   <div class="sec"><h3>Krok váhy</h3>${seg('by', o.by, [[0.5, '0,5 kg'], [1, '1 kg'], [2, '2 kg']], 'Krok váhy')}</div>
@@ -173,7 +174,7 @@ const act = {
   play: d => { if (P.V.build === 'náhled' && location.hostname !== 'localhost') return toast('V dočasném náhledu rádio hrát nemůže. Poběží po nasazení na stálou adresu.');
     wake(); const s = [...STATIONS, ...D.radio.own].find(x => x.url === d.v); if (s) play(s); }, radio: radioSheet,
   fav: d => { const f = D.radio.fav, i = f.indexOf(d.v); i < 0 ? f.push(d.v) : f.splice(i, 1); save(); radioSheet(); }, rdel: d => { D.radio.own = D.radio.own.filter(r => r.url !== d.v); save(); radioSheet(); },
-  settings, snd: (d, b) => { D.opt.snd = !D.opt.snd; save(); b.setAttribute('aria-pressed', D.opt.snd); }, test: d => { wake(); setTimeout(() => beep(d.v), 60); }, by: d => { D.opt.by = +d.v; save(); settings(); },
+  settings, auto: (d, b) => { D.opt.auto = !D.opt.auto; save(); b.setAttribute('aria-pressed', D.opt.auto); }, snd: (d, b) => { D.opt.snd = !D.opt.snd; save(); b.setAttribute('aria-pressed', D.opt.snd); }, test: d => { wake(); setTimeout(() => beep(d.v), 60); }, by: d => { D.opt.by = +d.v; save(); settings(); },
   export: exportData, update: () => { P.V.st = 'Kontroluji…'; ver(); P.check(); if (D.wo) return; P.apply(true); },
   edit: () => { draft.items = build(K).items.map(i => ({ ...i })); tab = 'edit'; show(); }, up: d => move(+d.v, -1), down: d => move(+d.v, 1),
   del: d => { if (draft.items.length < 2) return toast('V tréninku musí zůstat aspoň jeden cvik.'); draft.items.splice(d.v, 1); show(1); },
@@ -203,6 +204,7 @@ document.addEventListener('submit', ev => {
 addEventListener('resize', chart);
 const ver = () => { const v = $('#ver'); if (v) v.textContent = P.V.st; };
 onFail(m => { if (m) toast(m, 1); });
+document.addEventListener('click', e => { if (e.target.closest('a[href^="youtube://"], a[href*="youtube.com/watch"]')) leaving(); }, true); // rádio se po návratu z videa samo vrátí
 onRadio(() => { radioUI(); if (R.err) toast(R.err); if (isOpen() && $('#radd')) radioSheet(); });
 wo.hook(show, () => { tab = 'home'; pick = null; show(); P.check(); });
 show();

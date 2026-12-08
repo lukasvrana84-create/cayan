@@ -24,7 +24,7 @@ export function clean(raw) {
     v: VERSION,
     opt: {
       min: [45, 50, 60].includes(+o.min) ? +o.min : 45, split: num(o.split, 0, 0, 3), goal: ['hub', 'sval', 'sila'].includes(o.goal) ? o.goal : 'hub',
-      light: !!o.light, ski: !!o.ski, vol: num(o.vol, 0.8, 0, 1), snd: o.snd !== false, by: [0.5, 1, 2].includes(+o.by) ? +o.by : 1,
+      light: !!o.light, ski: !!o.ski, vol: num(o.vol, 0.8, 0, 1), snd: o.snd !== false, auto: o.auto !== false, by: [0.5, 1, 2].includes(+o.by) ? +o.by : 1,
       rest: num(o.rest, 0, 0, 300), move: num(o.move, 60, 15, 300), // pauza mezi sériemi (0 = podle cviku) a mezi cviky
       week: arr(o.week).length === 7 ? o.week.map(x => ['A', 'B', 'C', 'H', 'N', 'L', 'W'].includes(x) ? x : null) : null,
       belt: { on: !!b.on, min: num(b.min, 20, 5, 90), kmh: num(b.kmh, 5, 1, 15), inc: num(b.inc, 4, 0, 20) },
