@@ -206,6 +206,42 @@ export const EX = [
     errors: ['Houpání', 'Ramena u uší', 'Rychlé spuštění nohou'],
   },
   {
+    id: 'wallsit', name: 'Lyžařský sed u zdi', short: 'Sed u zdi', group: 'Lyže', gear: ['Bez vybavení'], hold: 1,
+    main: ['stehna', 'hyzde'], also: ['lytka'], cam: [34, 8], props: [{ t: 'wall', x: -0.19 }],
+    pose: [
+      { p: [0, 0.54, 0], t: 0, c: 0, hd: 0, leg: { a: [0.46, 0.08, 0.17], k: [1, 0, 0.2], ft: [1, 0, 0.2] }, arm: { h: [0.36, 0.63, 0.19], e: [-0.4, -1, 0.5] } },
+      { p: [0, 0.545, 0], t: 0, c: 0, hd: 0, leg: { a: [0.46, 0.08, 0.17], k: [1, 0, 0.2], ft: [1, 0, 0.2] }, arm: { h: [0.38, 0.63, 0.19], e: [-0.4, -1, 0.5] } }],
+    steps: ['Opři záda i hýždě o zeď, chodidla dej asi půl metru od ní.', 'Sjeď dolů, až jsou stehna vodorovně a kolena nad kotníky.', 'Drž pevně celá chodidla na zemi, břicho zpevněné.', 'Vydrž zvolený čas. Ruce nech volně, neopírej je o stehna.'],
+    errors: ['Kolena se pohybují dopředu před špičky', 'Sed příliš vysoko', 'Opírání rukou o stehna', 'Zadržený dech'],
+  },
+  {
+    id: 'stepup', name: 'Výstup na lavici s jednoručkami', short: 'Výstup na lavici', group: 'Lyže', gear: ['Lavice', 'Jednoručky'], kg: 1, side: 1,
+    main: ['stehna', 'hyzde'], also: ['hamstringy', 'lytka'], cam: [32, 8], props: [{ t: 'step', x: 0.46 }, { t: 'db' }],
+    pose: [
+      { p: [0, 0.95, 0], t: 4, c: 0, hd: 0, legR: { a: [0.4, 0.53, 0.14], k: [1, 0, 0.1], ft: [1, 0, 0.1] }, legL: { a: [-0.02, 0.08, 0.14], k: [1, 0, 0.2] }, arm: { u: [0, -1, 0.14], f: [0.06, -1, 0.06], g: [1, 0, 0] } },
+      { p: [0.44, 1.42, 0], t: 2, c: 0, hd: 0, legR: { a: [0.44, 0.53, 0.14], k: [1, 0, 0.1], ft: [1, 0, 0.1] }, legL: { a: [0.3, 0.78, 0.14], k: [1, 0.2, 0], ft: [1, -0.4, 0] }, arm: { u: [0, -1, 0.14], f: [0.04, -1, 0.06], g: [1, 0, 0] } }],
+    steps: ['Stůj před lavicí a celé chodidlo jedné nohy polož na lavici.', 'Zatlač do lavice a vystup nahoru jen silou přední nohy.', 'Zadní nohu nahoře lehce přitáhni, neodrážej se jí.', 'Pomalu sestup zpět, potom stejnou nohou další opakování. Pak vyměň nohy.'],
+    errors: ['Odraz zadní nohou od země', 'Koleno padá dovnitř', 'Příliš vysoká lavice, kolena výš než kyčle', 'Předklon trupu'],
+  },
+  {
+    id: 'sldl', name: 'Rumunský tah na jedné noze', short: 'Tah na jedné noze', group: 'Lyže', gear: ['Jednoručky'], kg: 1, side: 1,
+    main: ['hamstringy', 'hyzde'], also: ['bedra', 'lytka'], cam: [28, 8], props: [{ t: 'db' }], tempo: [2.2, 0.5, 1.6, 0.4],
+    pose: [
+      { p: [0, 0.985, 0], t: 1, c: 0, hd: 0, legR: { a: [0, 0.08, 0.08], k: [1, 0, 0.1] }, legL: { a: [-0.06, 0.1, 0.12], k: [1, 0, 0.2] }, arm: { h: [0.12, 0.87, 0.21], e: [-1, 0, 0.5], g: [0.2, 0, 1] } },
+      { p: [-0.2, 0.92, 0], t: 72, c: 2, hd: -26, legR: { a: [-0.02, 0.08, 0.08], k: [1, 0, 0.1] }, legL: { a: [-1.04, 0.76, 0.08], k: [0, 1, 0], ft: [-0.3, -1, 0] }, arm: { h: [0.0, 0.5, 0.21], e: [-1, 0, 0.5], g: [0.2, 0, 1] } }],
+    steps: ['Stůj na jedné noze, koleno mírně pokrčené, činky drž před stehny.', 'Tlač boky dozadu a druhou nohu vytáčej dozadu do jedné linie s trupem.', 'Záda drž rovná, zastav, když cítíš tah na zadní straně stehna.', 'Zatlač do stojné nohy a narovnej se. Potom vyměň nohy.'],
+    errors: ['Kolem pánve se točí trup', 'Kulatá záda', 'Zamčené koleno stojné nohy', 'Činky daleko od nohy'],
+  },
+  {
+    id: 'skg', name: 'Dřep s pauzou dole', short: 'Dřep s pauzou', group: 'Lyže', gear: ['Jednoručky'], kg: 1, one: 1,
+    main: ['stehna', 'hyzde'], also: ['vnitrni', 'bricho'], cam: [38, 8], props: [{ t: 'db1', o: [0.02, -0.03, 0] }], tempo: [2.4, 2.4, 1.3, 0.5],
+    pose: [
+      { p: [-0.01, 0.985, 0], t: 2, c: 0, hd: 0, leg: { a: [0, 0.08, 0.17], k: [1, 0, 0.35], ft: [1, 0, 0.35] }, arm: { hc: [0.2, 0.36, 0.045], e: [-0.2, -1, 0.5] } },
+      { p: [-0.23, 0.5, 0], t: 30, c: -4, hd: -16, leg: { a: [0, 0.08, 0.17], k: [1, 0, 0.5], ft: [1, 0, 0.35] }, arm: { hc: [0.2, 0.36, 0.045], e: [-0.2, -1, 0.5] } }],
+    steps: ['Drž činku svisle u hrudníku, chodidla na šířku ramen.', 'Pomalu se spouštěj dolů, kolena míří nad prsty.', 'Dole zastav na dvě sekundy, zpevni břicho a nepropadej se.', 'Zatlač do celých chodidel a vstaň. Podobá se pohybu při lyžování.'],
+    errors: ['Kolena padají dovnitř', 'Zvedají se paty', 'Pauza bez napětí, kdy se tělo propadne', 'Činka se vzdaluje od těla'],
+  },
+  {
     id: 'walk', name: 'Chůze na pásu', short: 'Chůze na pásu', group: 'Kardio', gear: ['Běžecký pás'], loop: 1.15, cardio: 1,
     main: ['hyzde', 'lytka'], also: ['stehna', 'hamstringy'], cam: [40, 8], props: [{ t: 'belt' }],
     pose: [['R', 0], ['R', 1], ['L', 0], ['L', 1]].map(([f, mid]) => {
@@ -229,11 +265,13 @@ const VIDEO = {
 };
 // Opatrné výchozí váhy (kg na jednu činku). Uživatel je kdykoli přepíše.
 // Odhad pro pravidelně cvičícího, 10 až 12 opakování s rezervou.
-const START = { bench: 16, incline: 14, fly: 8, row: 18, chestrow: 14, press: 11, skull: 7, inccurl: 8, bulg: 8, thrust: 18, boxsquat: 16, goblet: 18, rdl: 18, lateral: 5, curl: 10, split: 8, bridge: 20 };
+const START = { bench: 16, incline: 14, fly: 8, row: 18, chestrow: 14, press: 11, skull: 7, inccurl: 8, bulg: 8, thrust: 18, boxsquat: 16, goblet: 18, rdl: 18, lateral: 5, curl: 10, split: 8, bridge: 20, stepup: 8, sldl: 8, skg: 14 };
 const PUSH = ['Pomalu spouštěj, nádech', 'Zatlač zpět, výdech'], PULL = ['Táhni, výdech', 'Pomalu vracej, nádech'];
 for (const e of EX) {
   e.video = VIDEO[e.id]; e.start = START[e.id] || 0; e.also ||= [];
   e.cue = ['row', 'chestrow', 'curl', 'inccurl', 'lateral', 'bridge', 'thrust', 'revcrunch', 'crunch', 'kneetuck', 'hangknee'].includes(e.id) ? PULL : e.id === 'deadbug' ? ['Natahuj, výdech', 'Vyměň strany, výdech'] : PUSH;
   if (e.id === 'press') e.cue = ['Tlač nahoru, výdech', 'Pomalu spouštěj, nádech'];
+  if (e.id === 'stepup') e.cue = ['Vystup, výdech', 'Pomalu dolů, nádech'];
+  if (e.id === 'sldl') e.cue = ['Boky dozadu, nádech', 'Narovnej se, výdech'];
   if (e.id === 'goblet' || e.id === 'bridge') e.one = 1;
 }export const byId = Object.fromEntries(EX.map(e => [e.id, e]));

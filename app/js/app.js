@@ -54,7 +54,7 @@ const S = {
     <button class="btn q" data-do="add">${ic('plus')}Přidat cvik</button>${D.days[K] || D.sub[K] ? '<button class="btn q" data-do="reset">Vrátit doporučenou sestavu</button>' : ''}</div><div class="sticky"><button class="btn" data-do="keep">Uložit plán</button></div>`;
   },
   plan() {
-    return `<div class="pg"><h1>Tréninkový plán</h1><div class="sec"><h3>Cíl</h3>${seg('goal', D.opt.goal, Object.entries(GOALS), 'Cíl')}<button class="chk" data-do="light" aria-pressed="${D.opt.light}"><i></i><span>Nízká intenzita: delší pauzy, méně sérií</span></button></div>
+    return `<div class="pg"><h1>Tréninkový plán</h1><div class="sec"><h3>Cíl</h3>${seg('goal', D.opt.goal, Object.entries(GOALS), 'Cíl')}<button class="chk" data-do="light" aria-pressed="${D.opt.light}"><i></i><span>Nízká intenzita: delší pauzy, méně sérií</span></button><button class="chk" data-do="ski" aria-pressed="${D.opt.ski}"><i></i><span>Lyžařská příprava: nohy, rovnováha a vytrvalost</span></button><p class="note">Zapnutím přidáš do tréninků cviky na lyže (sed u zdi, výstup na lavici, tah na jedné noze, dřep s pauzou). Mají přednost před doplňkovými cviky, délka tréninku se nemění. Sestavy, které sis upravil, zůstanou. Cviky z oddílu Lyže si do nich přidáš ručně.</p></div>
     <div class="sec">${SPLITS.map((v, i) => `<button class="card ${i === D.opt.split ? 'pick' : ''}" data-do="split" data-v="${i}" aria-pressed="${i === D.opt.split}">${i ? '' : '<span><span class="tag">Doporučeno pro tebe</span></span>'}<h2>${v.name}</h2><span class="sub">${v.text}</span><span class="row sp"><b>${v.week.map((x, j) => x && x !== 'W' ? DN[j].slice(0, 2) : 0).filter(Boolean).join(', ')}</b>${i === D.opt.split ? '<b>Vybráno</b>' : ''}</span></button>`).join('')}</div>
     <div class="card"><h3>Dny v týdnu</h3><p class="m">Tady si tréninky posuneš blíž k sobě nebo dál. Mezi silovými dny nech ideálně den volna.</p>${week().map((x, j) => `<label class="day"><span>${DN[j]}</span><select data-day="${j}">${[['', 'Volno'], ...Object.entries(DAYS).map(([k, d]) => [k, d.name]), ['W', 'Chůze na pásu']].map(([k, t]) => `<option value="${k}" ${k === (x || '') ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('')}</div>
     <div class="card"><h3>Jak na břicho</h3><p class="m">V každém silovém tréninku jsou aspoň dva cviky na břicho. Ty ho zpevní, tuk z něj ale mizí jen s celkovým hubnutím: jídlem, chůzí a pravidelností.</p></div>
@@ -152,7 +152,7 @@ const move = (n, d) => { const I = draft.items, m = n + d; if (m < 0 || m >= I.l
 const fresh = id => ({ id, sets: 3, reps: byId[id].hold ? 30 : 10, rest: 60 });
 const act = {
   ...wo.acts, close,
-  tab: d => { tab = d.v; pick = null; show(); }, pick: d => { pick = +d.v; show(1); }, min: d => opt('min', +d.v), goal: d => opt('goal', d.v), light: () => opt('light', !D.opt.light),
+  tab: d => { tab = d.v; pick = null; show(); }, pick: d => { pick = +d.v; show(1); }, min: d => opt('min', +d.v), goal: d => opt('goal', d.v), light: () => opt('light', !D.opt.light), ski: () => opt('ski', !D.opt.ski),
   split: d => { if (SPLITS[d.v].belt) D.opt.belt.on = true; pick = null; D.opt.week = null; opt('split', +d.v); }, group: d => { group = d.v; show(1); }, chart: d => { chartId = d.v; show(1); }, dot: d => toast(d.v),
   detail: d => { K = d.k; tab = 'detail'; show(); }, start: () => wo.begin(K),
   belt: () => { D.opt.belt.on = !D.opt.belt.on; save(); show(1); }, beltp: d => { const b = BELT[d.v]; Object.assign(D.opt.belt, { min: b[1], kmh: b[2], inc: b[3] }); save(); show(1); },

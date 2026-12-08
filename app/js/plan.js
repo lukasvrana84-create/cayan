@@ -26,6 +26,9 @@ export const SPLITS = [
   { name: 'Posilování a pokaždé pás', text: 'Celé tělo třikrát týdně, po každém tréninku chůze do kopce. Ostatní dny volno.', week: ['A', null, 'B', null, 'C', null, null], belt: 1 },
   { name: 'Tři silové dny a jeden lehký', text: 'K celému tělu přidá krátký sobotní den na břicho bez činek.', week: ['A', 'W', 'B', null, 'C', 'L', null] },
 ];
+// Lyžařská příprava: když je zapnutá, cviky na lyže dostanou v čase přednost před doplňkovými cviky. Hlavní cviky a břicho zůstávají.
+const SKI = { A: ['wallsit', 'stepup'], B: ['skg', 'sldl'], C: ['wallsit', 'sldl'], H: ['wallsit'], N: ['stepup', 'skg'], L: ['wallsit'] };
+const SKIDEF = { wallsit: ['wallsit', 2, 45, 60], stepup: ['stepup', 2, 10, 60], sldl: ['sldl', 2, 8, 60], skg: ['skg', 2, 8, 75] };
 const EXTRA = [['inccurl', 2, 12, 60], ['skull', 2, 12, 60], ['lateral', 2, 12, 60], ['fly', 2, 12, 60], ['thrust', 2, 12, 60], ['crunch', 2, 12, 45], ['boxsquat', 2, 10, 60]];
 export const GOALS = { hub: 'Hubnutí', sval: 'Svaly', sila: 'Síla' };
 
@@ -65,7 +68,7 @@ export function build(day, min = D.opt.min) {
     const abs = items.findIndex(i => byId[i.id].group === 'Břicho');
     const fits = L => work(L) <= room && L;
     let at = abs < 0 ? items.length : abs;
-    for (const x of d.more) { const m = pickEx(day, x); if (items.some(i => i.id === m.id)) continue; const n = fits([...items.slice(0, at), m, ...items.slice(at)]); if (n) { items = n; at++; } }
+    for (const x of D.opt.ski ? [...(SKI[day] || []).map(id => SKIDEF[id]), ...d.more] : d.more) { const m = pickEx(day, x); if (items.some(i => i.id === m.id)) continue; const n = fits([...items.slice(0, at), m, ...items.slice(at)]); if (n) { items = n; at++; } }
     // Zbylý čas doplní série, po jedné, nejvýš čtyři na cvik. V lehkém dni ne.
     const fill = () => { for (const top of [3, 4]) for (let k = 0; k < items.length; k++) {
       if (items[k].sets >= top) continue;
