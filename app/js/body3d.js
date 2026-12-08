@@ -378,7 +378,7 @@ function loop(t) {
     if (calm.matches && s.done && !s.dirty) continue; s.done = 1; s.dirty = 0;
     const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(b.width * d), h = Math.round(b.height * d);
     if (s.el.width !== w || s.el.height !== h) { s.el.width = w; s.el.height = h; }
-    const sec = (t - s.t0) / 1000, u = s.o.u ?? (calm.matches ? 1 : tempo(s.ex, sec));
+    const sec = Math.max(0, (t - s.t0) / 1000), u = s.o.u ?? (calm.matches ? 1 : tempo(s.ex, sec));
     const c = render(s.ex, u, w, h, { yaw: s.yaw, pitch: s.pitch, pad: s.o.pad });
     const g = s.el.getContext('2d'); g.clearRect(0, 0, w, h); if (c) g.drawImage(c, 0, 0);
     if (c && s.o.path && !s.ex.hold && !s.ex.loop) {
